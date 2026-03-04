@@ -1,0 +1,15 @@
+
+## Podman current intallation place 
+where podman
+
+podman images 
+
+## Check podman existance 
+podman --version
+
+## build the container soapUI runner itself 
+podman build -t soapui-runner .
+
+
+## Run the container 
+podman run --rm -v ${PWD}/reports:/app/reports soapui-runner

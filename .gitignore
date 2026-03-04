@@ -1,0 +1,12 @@
+# Ignore large binaries
+*.tar
+*.tar.gz
+
+# Java / temp
+.vs/
+bin/
+obj/
+
+# User files
+*.user
+*.suo
