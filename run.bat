@@ -37,6 +37,9 @@ set "ERROR_FILE=!REPORTS_DIR!\errors.txt"
 
 if not exist "!REPORTS_DIR!" mkdir "!REPORTS_DIR!"
 
+REM Create empty log file to avoid FINDSTR error
+type nul > "!LOG_FILE!"
+
 if not exist "%SOAPUI_BIN%" (
     echo ERROR: SoapUI bin not found.
     exit /b 1
@@ -48,7 +51,7 @@ REM ==============================
 REM EXECUTION LOOP
 REM ==============================
 
-for %%P in ("%BASE_DIR%*-soap-tests.xml") do (
+for %%P in ("%BASE_DIR%*-soapui-project.xml") do (
 
     set "PROJECT_XML=%%~P"
     set "PROJECT_NAME=%%~nxP"

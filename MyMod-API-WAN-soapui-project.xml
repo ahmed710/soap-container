@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="30d45aec-189e-4522-acc0-d6f29b050681" activeEnvironment="Default" name="MyMod-API-WAN" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" resourceRoot="${projectDir}" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:testSuite id="516a1384-ac2e-4f9f-9fe4-231955b09e78" name="Authentication"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="6da45287-9532-44f7-acc0-d11995f90a3a" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Login" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="LoginWithPassword" id="513e5051-c27c-4986-a408-add9462870c3"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="b9ba587a-c094-4b92-be12-e9cc0427a0d8" name="LoginWithPassword" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Accept-Language" value="en-US" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/v1/auth/login</con:endpoint><con:request>{
+  "email": "john.doe@example.com",
+  "password": "password123"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="4d42e553-0b82-41fb-9e98-9a56b5e6db73" name="Valid HTTP Status Codes"><con:configuration><codes/></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:testStep type="transfer" name="TokenTransfer" id="413d22a0-b7ef-482b-8ad0-cf198584db50"><con:settings/><con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false"><con:name>token</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>LoginWithPassword</con:sourceStep><con:sourcePath>$.data.token</con:sourcePath><con:targetType>token</con:targetType><con:targetStep>#Project#</con:targetStep><con:type>JSONPATH</con:type><con:upgraded>true</con:upgraded></con:transfers></con:config></con:testStep><con:testStep type="transfer" name="RefreshTokenTransfer" id="f7a7f372-c957-4911-8249-cf47209f3173"><con:settings/><con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false"><con:name>RefreshToken</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>LoginWithPassword</con:sourceStep><con:sourcePath>$.data.refreshToken</con:sourcePath><con:targetType>refreshToken</con:targetType><con:targetStep>#Project#</con:targetStep><con:type>JSONPATH</con:type><con:upgraded>true</con:upgraded></con:transfers></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="ad40e529-0f18-4072-bb52-68f66918c9ef" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Refresh Token" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="RefreshToken" id="9b100842-8f97-4fab-ba37-938085f6f917"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="525b03f3-74fa-4a18-afe0-de7d145b1efb" name="RefreshToken" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/auth/token/refresh</con:endpoint><con:request>{
+  "refreshToken": "${#Project#refreshToken}"
+}</con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="70e56121-fd02-47d1-a4c3-e6d1f169a58d" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Get OTP" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetOTP" id="1568bd37-8f31-4c44-8369-0d2025f46daa"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="67ed8856-9467-4fcc-8824-8aab18401331" name="GetOTP" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/auth/otp</con:endpoint><con:request>{
+  "phoneNumber": "+966501234567"
+}</con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="2c2c9713-d4dc-4452-abe3-939457cbf3ee" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Verify OTP" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="VerifyOTP" id="66e65554-6e79-4943-af7a-583f6417c503"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="9c92ccac-d088-4757-8484-1aa25033850b" name="VerifyOTP" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/auth/otp/verify</con:endpoint><con:request>{
+  "phoneNumber": "+966501234567",
+  "otp": "123456"
+}</con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="62ed090b-3cbd-4e87-bb54-fd7c8c918cc0" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Logout" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="Logout" id="aad3273a-8299-4258-b073-bdb20e0e6e70"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="9a7e0674-7fc4-4157-8108-e5c881c0c1a2" name="Logout" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/auth/logout</con:endpoint><con:request/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="417600ab-756b-404a-ad74-65c8f4bdc568" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Enable Face Login" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EnableFaceLogin" id="f46a1db5-9848-4f6d-a28d-4e9c2c91850c"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="4689003d-e086-4ce7-9299-58a87cbb1302" name="EnableFaceLogin" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/auth/face-login/enable</con:endpoint><con:request/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="67ebec47-1adb-4fee-a496-f8947362259b" name="Profile"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="71f5d0fb-6801-4d9c-bfe6-3107ddb4f10f" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Update Profile Image" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="UpdateProfileImage" id="4d424035-07c6-4059-9140-d2babd31e05c"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="UpdateProfileImage" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Accept-Language" value="en"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/User/profile-image</con:endpoint><con:request>{
+    "imagePath": "string",
+    "isBlur": true,
+    "isDisabled": true,
+    "MediaId": "12354"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ea285897-7ec1-4945-a100-b6d0be769563" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="584c9b11-ab71-4be8-8f24-72a7a5126f1c" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="fa80e676-7c13-4081-8d79-0bffdc0511c5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'Accept-Language'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7661f850-48ae-44db-a758-8ae295e93c52" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "User"
+assert parts[5] == "profile-image"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="239d96e2-e29c-4bb9-8362-9cf862451c5c" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['imagePath','isBlur','isDisabled','MediaId'] as Set
+assert actualKeys.size() == 4: "Expected JSON Keys: 'imagePath','isBlur','isDisabled','MediaId'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="2c3bfcb3-88e8-48ed-bea5-682ed761af79" name="Education"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="bc110fa5-cdd9-46a1-83c5-048294909fab" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="CreateEducation" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="CreateEducation" id="a465beec-8c3e-4e10-ac22-7319bd329c4b"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="CreateEducation" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/education</con:endpoint><con:request>{
+    "Area": "test.user",
+    "City": "123456",
+    "Street": "123456",
+    "MediaId": "test.user",
+    "MainStreet": "123456",
+    "DistrictName": "123456",
+    "BuildingNumber": "test.user",
+    "NationalAddress": "12345644"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ea285897-7ec1-4945-a100-b6d0be769563" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="584c9b11-ab71-4be8-8f24-72a7a5126f1c" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="fa80e676-7c13-4081-8d79-0bffdc0511c5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7661f850-48ae-44db-a758-8ae295e93c52" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "education"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="239d96e2-e29c-4bb9-8362-9cf862451c5c" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['Area','City','Street','MediaId','MainStreet','DistrictName','BuildingNumber','NationalAddress'] as Set
+assert actualKeys.size() == 8: "Expected JSON Keys: 'Area','City','Street','MediaId','MainStreet','DistrictName','BuildingNumber','NationalAddress'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="1c2e9a31-1650-449b-a4d7-97752c47c8b1" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditEducation" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditEducation" id="751c7fbf-1498-4062-b73b-22b63cd8fbce"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditEducation" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/editEducation</con:endpoint><con:request>{
+    "Area": "test.user",
+    "City": "123456",
+    "Street": "123456",
+    "MediaId": "test.user",
+    "MainStreet": "123456",
+    "DistrictName": "123456",
+    "BuildingNumber": "test.user",
+    "NationalAddress": "12345644"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="0e4f09dd-efe9-4852-ac4d-2980d3d0fd75" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="b642f73d-dbaa-4d82-b59d-3f55e32f853c" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'PUT'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="89e84dea-3ffb-4dcb-ab6d-42525b3b39f9" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="2e553514-0336-4349-8d5a-2177ff47126b" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "editEducation"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="4b43b527-c9c9-45ed-b631-f30d472eb7ce" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['Area','City','Street','MediaId','MainStreet','DistrictName','BuildingNumber','NationalAddress'] as Set
+assert actualKeys.size() == 8: "Expected JSON Keys: 'Area','City','Street','MediaId','MainStreet','DistrictName','BuildingNumber','NationalAddress'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="a85403ed-c706-4bb2-98c2-61c3d503b3da" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetEducationList" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetEducationList" id="d2c8ce7c-3063-4546-bb5d-a34ab9e2f4d3"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetEducationList" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Education/1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="989ed51c-ee54-4b20-92c4-8c94015868f2" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="36d7e3b4-d682-4d62-9c0c-41bd8630062d" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="f7e7eb0b-362b-4ac8-a5a8-a19e1ffe46f5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="10218f56-1a31-4e45-b2ca-d504ac154a63" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "Education"
+assert parts[5].isInteger()</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="f342f978-d0d2-4179-8619-3d217ee68fcb" name="Contact"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="b3efabaf-25bc-480c-af84-a86c34512143" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditAddress" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditAddress" id="7857caa8-96ea-45f6-872b-a569d33dc254"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditAddress" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Accept" value="application/json"/>&#13;
+  &lt;con:entry key="APIm-Debug" value="true"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/contact/address</con:endpoint><con:request>{
+    "area": "Qurtubah",
+    "city": "Riyadh",
+    "main street": "Street 101",
+    "street": "Al Mohammad Bin",
+    "districtName": "Qurtubah",
+    "nationalAddress": "KSA",
+    "docPath": "c:/docs"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="0fd760b8-dc55-47e8-a2d8-922b5df41d0f" name="Script Assertion"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7934e993-b0d3-467c-9dbf-d18ecdf6609b" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'PUT'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="c69e5ea0-f4fb-4df3-9f1c-01f00d430fc9" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Accept'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'APIm-Debug'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7aad4726-0940-4f1e-b109-60e06a2afe18" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "contact"
+assert parts[5] == "address"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6c184563-96b3-41c7-8410-ec651c0d775f" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['area','city','main street','street','districtName','nationalAddress','docPath'] as Set
+assert actualKeys.size() == 7: "Expected JSON Keys: 'area','city','main street','street','districtName','nationalAddress','docPath'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="8d2c8fba-a789-4124-85d1-54be620fae10" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditEmergency" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditEmergency" id="6c22635d-7124-4656-bcca-f1a21f613ae7"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditEmergency" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Accept" value="application/json"/>&#13;
+  &lt;con:entry key="APIm-Debug" value="true"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/contact/emergency</con:endpoint><con:request>{
+    "emergencyName": "John",
+    "emergencyContactNumber": 98794564646,
+    "emergencyDependent": "Smitha",
+    "emergencyRelationType": "Spouse"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="e81b2cc4-190f-45cc-ab53-b838b00d34a6" name="Script Assertion"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="55c1ec3d-57f9-4483-bef9-83af4a152e58" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'PUT'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6e9afd9f-b6ce-4f8f-81f6-98a0f61300ef" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Accept'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'APIm-Debug'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="89826147-b8a1-4dbe-b6fb-6216af96ab36" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "contact"
+assert parts[5] == "emergency"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="40c8e50b-eb86-4947-a27a-50aa4f1a4e4e" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['emergencyName','emergencyContactNumber','emergencyDependent','emergencyRelationType'] as Set
+assert actualKeys.size() == 4: "Expected JSON Keys: 'emergencyName','emergencyContactNumber','emergencyDependent','emergencyRelationType'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="bcae13a4-94c5-47b6-a73c-a729251a14b1" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditContact" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditContact" id="3c532e65-93ea-4171-8454-6f44f0d1e6f8"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditContact" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Accept" value="application/json"/>&#13;
+  &lt;con:entry key="APIm-Debug" value="true"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/editContact</con:endpoint><con:request>{
+    "primaryContactNumber": 9876543210,
+    "primaryEmail": "test@gmail.com"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="989ed51c-ee54-4b20-92c4-8c94015868f2" name="Script Assertion"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="36d7e3b4-d682-4d62-9c0c-41bd8630062d" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'PUT'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="f7e7eb0b-362b-4ac8-a5a8-a19e1ffe46f5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Accept'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'APIm-Debug'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="10218f56-1a31-4e45-b2ca-d504ac154a63" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "editContact"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="12a4abc7-772b-471c-8f21-ac3642df8e15" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['primaryContactNumber','primaryEmail'] as Set
+assert actualKeys.size() == 2: "Expected JSON Keys: 'primaryContactNumber','primaryEmail'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="9e25914a-7840-4b36-bf9f-59e642380e04" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetContactInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetContactInfo" id="54ceb021-c318-41d7-9009-620210f42ff3"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetContactInfo" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Contact/1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="989ed51c-ee54-4b20-92c4-8c94015868f2" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="36d7e3b4-d682-4d62-9c0c-41bd8630062d" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="f7e7eb0b-362b-4ac8-a5a8-a19e1ffe46f5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="10218f56-1a31-4e45-b2ca-d504ac154a63" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "Contact"
+assert parts[5].isInteger()</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="c4c86f73-5d6f-469f-b5be-8bdcb2ebaa0c" name="Home"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="8ea5fb74-df2d-4f1b-81a1-c1ff5ca2563e" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetHomePageStatus" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetHomeStatus" id="f88cd2f2-1429-449d-89a3-c71daf99bd3d"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetHomeStatus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/home/1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="692cdd31-506d-48c8-836b-c7a1d2c9f3e0" name="WorkInfo"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="627475b7-cf11-4149-806c-26dc26a05bce" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetWorkInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetWorkInfo" id="5e6482b1-0178-4392-8a0c-a01d72e05677"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetWorkInfo" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:entry key="Accept-Language" value="En"/>
+  <con:entry key="X-IBM-Client-Secret" value="${#Project#X-IBM-Client-Secret}"/>
+  <con:entry key="X-IBM-Client-Id" value="${#Project#X-IBM-Client-Id}"/>
+  <con:entry key="Content-Type" value="application/json"/>
+</xml-fragment>]]></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/get-work-info</con:endpoint><con:request>{
+    "requestMsgController": {
+        "ReferenceNumber": "123",
+        "TimeStamp": "14/03/7830 16:13:18"
+    },
+    "employeeIdentifier": {
+        "NationalID": "01231"
+    }
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="0fd760b8-dc55-47e8-a2d8-922b5df41d0f" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7934e993-b0d3-467c-9dbf-d18ecdf6609b" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="c69e5ea0-f4fb-4df3-9f1c-01f00d430fc9" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Accept-Language'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'X-IBM-Client-Id'
+def reqHeader4 = 'X-IBM-Client-Secret'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader4) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7aad4726-0940-4f1e-b109-60e06a2afe18" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "get-work-info"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6c184563-96b3-41c7-8410-ec651c0d775f" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['requestMsgController','employeeIdentifier'] as Set
+assert actualKeys.size() == 2: "Expected JSON Keys: 'requestMsgController','employeeIdentifier'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="64bb1c2b-5a29-430f-a2be-b447c45ef2d4" name="PersonInfo"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="32eade64-f278-440e-8eb5-eec9e05e836a" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetPersonInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetPersonInfo" id="c9151b99-0e8e-4fea-9494-a6e241f80ae4"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetPersonInfo" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:entry key="Accept-Language" value="En"/>
+  <con:entry key="X-IBM-Client-Secret" value="${#Project#X-IBM-Client-Secret}"/>
+  <con:entry key="X-IBM-Client-Id" value="${#Project#X-IBM-Client-Id}"/>
+  <con:entry key="Content-Type" value="application/json"/>
+</xml-fragment>]]></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/get-person-info</con:endpoint><con:request>{
+    "requestMsgController": {
+        "ReferenceNumber": "123",
+        "TimeStamp": "14/03/7830 16:13:18"
+    },
+    "employeeIdentifier": {
+        "NationalID": "01231"
+    }
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="0fd760b8-dc55-47e8-a2d8-922b5df41d0f" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7934e993-b0d3-467c-9dbf-d18ecdf6609b" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="c69e5ea0-f4fb-4df3-9f1c-01f00d430fc9" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Accept-Language'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'X-IBM-Client-Id'
+def reqHeader4 = 'X-IBM-Client-Secret'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader4) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7aad4726-0940-4f1e-b109-60e06a2afe18" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "get-person-info"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6c184563-96b3-41c7-8410-ec651c0d775f" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['requestMsgController','employeeIdentifier'] as Set
+assert actualKeys.size() == 2: "Expected JSON Keys: 'requestMsgController','employeeIdentifier'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="b8b7d101-41f3-4296-822c-3fe456ddbe4f" name="Dependent"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="fb73e827-9ebd-4eb5-a616-a3217a278787" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="CreateDependent" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="CreateDependent" id="df5ba0cd-d5d2-466b-be35-f202d3ad5df6"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="CreateDependent" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Accept-Language" value="en"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Dependent</con:endpoint><con:request>{
+    "relationship": "mother",
+    "firstName": "abc",
+    "fatherName": "string",
+    "grandFatherName": "string",
+    "familyName": "string",
+    "nationalityIdOrIqamaNumber": "string",
+    "dateOfBirth": "2025-12-18T08:01:43.365Z",
+    "mediaId": "string"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ea285897-7ec1-4945-a100-b6d0be769563" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="584c9b11-ab71-4be8-8f24-72a7a5126f1c" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="fa80e676-7c13-4081-8d79-0bffdc0511c5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'Accept-Language'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7661f850-48ae-44db-a758-8ae295e93c52" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "Dependent"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="239d96e2-e29c-4bb9-8362-9cf862451c5c" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['relationship','firstName','fatherName','grandFatherName','familyName','nationalityIdOrIqamaNumber','dateOfBirth','mediaId'] as Set
+assert actualKeys.size() == 8: "Expected JSON Keys: 'relationship','firstName','fatherName','grandFatherName','familyName','nationalityIdOrIqamaNumber','dateOfBirth','mediaId'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="609d03b9-7a4f-490a-acac-8ae8401964a3" name="Identity"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="a8ff5666-fb69-46ee-9079-ac4e36e9dd0e" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="ReplaceIdentity" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="ReplaceIdentity" id="a4720369-ce6e-452e-b517-30904d39a699"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="ReplaceIdentity" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment xmlns:con="http://eviware.com/soapui/config">&#13;
+  &lt;con:entry key="Authorization" value="Bearer ${#Project#token}"/>&#13;
+  &lt;con:entry key="Accept-Language" value="en"/>&#13;
+  &lt;con:entry key="Content-Type" value="application/json"/>&#13;
+&lt;/xml-fragment></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/identity</con:endpoint><con:request>{
+    "id": 0,
+    "documentType": "Passport",
+    "docNumber": "12345",
+    "reason": "string",
+    "passportType": "string",
+    "issueDate": "2025-12-18T08:01:43.365Z",
+    "expiryDate": "2025-12-18T08:01:43.365Z",
+    "mediaId": 0
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="HTTP Status Code"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ea285897-7ec1-4945-a100-b6d0be769563" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="584c9b11-ab71-4be8-8f24-72a7a5126f1c" name="Http Method"><con:configuration><scriptText>def expectedMethod = 'PUT'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="fa80e676-7c13-4081-8d79-0bffdc0511c5" name="Request Headers"><con:configuration><scriptText>def reqHeader1 = 'Authorization'
+def reqHeader2 = 'Content-Type'
+def reqHeader3 = 'Accept-Language'
+
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader1) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader2) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+assert header.containsKey(reqHeader3) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="7661f850-48ae-44db-a758-8ae295e93c52" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[2] == "api"
+assert parts[3] == "v1"
+assert parts[4] == "identity"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="239d96e2-e29c-4bb9-8362-9cf862451c5c" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['id','documentType','docNumber','reason','passportType','issueDate','expiryDate','mediaId'] as Set
+assert actualKeys.size() == 8: "Expected JSON Keys: 'id','documentType','docNumber','reason','passportType','issueDate','expiryDate','mediaId'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties><con:property><con:name>token</con:name><con:value/></con:property><con:property><con:name>refreshToken</con:name><con:value/></con:property><con:property><con:name>env</con:name><con:value>preprod</con:value></con:property><con:property><con:name>dev_baseUrl</con:name><con:value>https://api-wan-preprod.mod.mil:443/preprod-erpdc/erpdc-test</con:value></con:property><con:property><con:name>preprod_baseUrl</con:name><con:value>https://api-wan-preprod.mod.mil:443/preprod-erpdc/erpdc-test</con:value></con:property><con:property><con:name>X-IBM-Client-Id</con:name><con:value>41f37fdb79e7870eff938f4338e94042</con:value></con:property><con:property><con:name>X-IBM-Client-Secret</con:name><con:value>92dc48f0b3cfe8461a4ef8b70ce43c99</con:value></con:property></con:properties><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>

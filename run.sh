@@ -52,7 +52,7 @@ cd "$SOAPUI_BIN"
 # EXECUTION LOOP
 # ==============================
 
-for PROJECT_XML in "$BASE_DIR"/*-soap-tests.xml; do
+for PROJECT_XML in "$BASE_DIR"/*-soapui-project.xml; do
 
   PROJECT_NAME=$(basename "$PROJECT_XML")
 

@@ -9,7 +9,7 @@
     COPY SoapUI-5.7.2-linux-bin.tar.gz /tmp/
 
 
-    RUN tar -xzf /tmp/SoapUI-5.7.2-linux-bin.tar.gz -C /opt && \
+    RUN tar -xzf /tmp/SoapUI-5.7.2-linux-bin.tar.gz -C /opt && \    
         mv /opt/SoapUI-5.7.2/* ${SOAPUI_HOME} && \
         rm -rf /tmp/SoapUI-5.7.2-linux-bin.tar.gz
 

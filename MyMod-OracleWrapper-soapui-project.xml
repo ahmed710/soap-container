@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="39a6dc42-02e8-466d-b26f-24b56b3a9b23" activeEnvironment="Default" name="MyMod-OracleWrapper" resourceRoot="${projectDir}" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:testSuite id="a1f2717a-6932-4060-a38b-bc917073425d" name="Login"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="c038fde7-5302-4928-93c2-cfdd5c671802" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="login" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="login" id="9dbd9a92-365f-432d-ac99-911ec42f1da8"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="4e33cbdd-a4f1-42ca-88df-bda0946c1e0f" name="login" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#login_baseUrl}/api/Auth/login</con:endpoint><con:request>{"Username": "test.user",
+"Password": "123456",
+"NationalId":"1999999999"}</con:request><con:assertion type="Valid HTTP Status Codes" id="33766efd-1b35-4e60-84cb-4b060e5e4f2d" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:testStep type="transfer" name="TokenTransfer" id="40158cb8-1302-4da9-ae2c-7ad71147ae83"><con:settings/><con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false" disabled="true"><con:name>token</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>login</con:sourceStep><con:sourcePath/><con:targetType>token</con:targetType><con:targetStep>#Project#</con:targetStep><con:type>JSONPATH</con:type><con:targetTransferType>JSONPATH</con:targetTransferType><con:upgraded>true</con:upgraded></con:transfers></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="34a65cab-1517-4d96-8344-97aeca565583" name="User"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="9c91d255-d419-4fdd-9b5e-200998867671" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetProfileImage" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetProfileImage" id="430a1384-6375-4d8b-abfb-95b19f561670"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetProfileImage" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/user/get-profile-image?NationalId=1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="fccfe984-8e7d-4b84-a63e-2bf6a68e9d99" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="5f4b226e-5abb-499d-9c62-9e6d5986d0c9" name="Request Headers"><con:configuration><scriptText>def reqHeader = 'Authorization'
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="989d83b7-7337-4c89-ab24-6d06a0c3d594" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "user"
+assert parts[3] == "get-profile-image"
+</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="5ebc46a5-4d4d-4d98-be0d-562b49bb8040"><con:configuration/></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="486c062d-a55b-46fe-937d-2228a863b448" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetPersonalInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetPersonalInfo" id="035c6600-0b9e-4663-8d0f-1f793021bad0"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetPersonalInfo" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:entry key="Authorization" value="Bearer ${#Project#token}"/>
+  <con:entry key="ID" value="1999999999"/>
+  <con:entry key="TimeStamp" value="1999999999"/>
+  <con:entry key="ReferenceNumber" value="1999999999"/>
+</xml-fragment>]]></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/user/</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="27a11b7a-178c-412c-9aa1-5dd2971f569c" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><con:parameter><con:name>PersonId</con:name><con:value>1999999999</con:value><con:style>QUERY</con:style></con:parameter></con:parameters></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="5279219e-02d7-4bb0-b2ce-4a27f1a0d539" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="UpdateMaritalStatus" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="UpdateMaritalStatus" id="b6d85159-b14c-4b8c-9e7b-dd4a7dd6e725"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="UpdateMaritalStatus" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/user/marital-status</con:endpoint><con:request>{"MaritalStatus": "test.user", "MediaId": "123456"}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="174a66c8-37dc-4a4c-907d-96be71e47b8b" name="Dependant"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="e4842448-51cd-4ddc-869c-c5d529e073b8" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetDependantList" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetDependantList" id="1c0b0486-a92f-48aa-afcc-b5c78839fee7"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetDependantList" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Dependent/GetDependantList?NationalId=1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="19ad934d-2d54-40db-82be-2cdac0cf0b34" name="Response Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def testStepName = messageExchange.modelItem.name
+def responseBody = context.expand('${${testStepName}#Response}')
+def json = new JsonSlurper().parseText(responseBody)
+assert json.httpStatus == 200
+assert json.isSuccess</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="3e245471-8a10-43fd-9776-d18ca1a7f9e0" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="8b486db8-0cb6-4257-993f-4c68b68a4e4f" name="Request Headers"><con:configuration><scriptText>def reqHeader = 'Authorization'
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"
+</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="f54b90b0-96d2-4201-9f7d-3a21b31901be" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Dependent"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="1df61d3f-fe52-41c0-9b14-100fbde018db" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="CreateDependant" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="CreateDependant" id="6bbcc8fe-9932-41da-a931-ea1457cee57a"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="CreateDependant" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Dependent/</con:endpoint><con:request>{
+            "relationship": "",
+            "firstName": "Daughter(1)",
+            "fatherName": "حسام",
+            "grandFatherName": "محمد",
+            "familyName": "",
+            "nationalityIdOrIqamaNumber": "1999999999",
+            "dateOfBirth": "2016-01-31T00:00:00",
+            "MediaId":12
+        }
+</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="2058e063-af25-4b9a-ab66-1a679a5f32b3" name="Education"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="043eb9c8-de47-475d-afe9-ec4337712633" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetEducationList" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetEducationList" id="2c3c53eb-3521-4be1-b2bc-0191d5fda08a"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetEducationList" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Education/GetEducationList?NationalId=1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ce4f3c01-db79-4c6d-9d2f-3a5e2dd9a882" name="Request Headers"><con:configuration><scriptText>def reqHeader = 'Authorization'
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="3d9ab54c-7fea-43ce-adde-f9ff27213994" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Education"
+assert parts[3] == "GetEducationList"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="f7b16170-e96b-4097-ba7d-d00ed2131517" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="d651b848-2fb6-4aa8-b8bb-4c7b163981b9" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="CreateEducation" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="CreateEducation" id="8af4e51a-62e4-4582-bfb4-1c7c265a9490"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="CreateEducation" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Education/</con:endpoint><con:request> {
+        
+         "qualificationType": "بكالوريوس هندسة مدنية",
+         "qualificationLevel": "BSC_16",
+         "instituteName": "جامعة الطائف-الطائف",
+         "areaOfStudy": "NONE",
+         "status": "COMPLETED",
+         "grade": 3.31,
+         "gradeScale": "4",
+         "tuitionMethod": "SYSTEMATIC",
+         "startDate": "2013-06-02T00:00:00",
+         "completionDate": "2018-06-03T00:00:00",
+         "mediaId": 236078,
+         "certificateName": "",
+         "issueDate": "2018-06-03T00:00:00",
+         "expiryDate": "0001-01-01T00:00:00",
+         "trainingName": "",
+         "trainingProvider": "جامعة الطائف-الطائف",
+         "trainingCategory": "DT"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="242620a4-f7ff-4d2a-acb4-ec708b7b1682" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditEducation" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditEducation" id="d48da435-4beb-4731-bd50-c4d5b7cf435e"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditEducation" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/editEducqtion</con:endpoint><con:request> {
+        
+         "qualificationType": "بكالوريوس هندسة مدنية",
+         "qualificationLevel": "BSC_16",
+         "instituteName": "جامعة الطائف-الطائف",
+         "areaOfStudy": "NONE",
+         "status": "COMPLETED",
+         "grade": 3.31,
+         "gradeScale": "4",
+         "tuitionMethod": "SYSTEMATIC",
+         "startDate": "2013-06-02T00:00:00",
+         "completionDate": "2018-06-03T00:00:00",
+         "mediaId": 236078,
+         "certificateName": "",
+         "issueDate": "2018-06-03T00:00:00",
+         "expiryDate": "0001-01-01T00:00:00",
+         "trainingName": "",
+         "trainingProvider": "جامعة الطائف-الطائف",
+         "trainingCategory": "DT"
+}</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="83008f57-62fa-4e77-8a98-1d0df15b6a91" name="Home"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="cf825d14-e0af-4e2c-a3f3-c06a082eba16" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetHomePageStatus" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetHomeStatus" id="6d249c44-210b-4277-8fbf-2bdff39a4889"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetHomeStatus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Home/GetHomePage?NationalId=1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="00470a5d-3365-4041-bac3-bd414619d355" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="db99b51a-b8ca-4718-b849-2dab9697ca19" name="Script Assertion"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Home"
+assert parts[3] == "GetHomePage"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="14c099d3-bc01-43a9-acf9-c6dba4cd95e0" name="WorkInfo"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="c99d7eed-c8b8-453f-b2f9-3a77fe131b78" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetWorkInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetWorkInfo" id="7c1122a1-2edb-48f9-a34c-27ccd043d3e2"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetWorkInfo" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+  <con:entry key="Authorization" value="Bearer ${#Project#token}"/>
+  <con:entry key="ID" value="1999999999"/>
+  <con:entry key="TimeStamp" value="989898"/>
+  <con:entry key="ReferenceNumber" value="656565"/>
+</xml-fragment>]]></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/work-Info</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><con:parameter><con:name>PersonId</con:name><con:value>1999999999</con:value><con:style>QUERY</con:style></con:parameter></con:parameters></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="1fce5885-c0de-48fe-806c-611a35070bdb" name="Contact"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="de70a9a6-aa58-4da3-9f72-2215775f6e8c" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetContactInfo" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetContatInfo" id="a3314390-0de8-41ec-92b9-a6d312271aa1"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="GetContatInfo" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Contact?NationalId=1999999999</con:endpoint><con:request/><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="ab823d38-3e63-4533-bde2-b4431ade2b6d" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="375b8ca3-e027-4acf-b41a-c64460e1303d" name="Request Headers"><con:configuration><scriptText>def reqHeader = 'Authorization'
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="91d4c261-8526-4646-8a1a-e2dae38f67fb" name="Script Assertion"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Contact"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="a742d28d-48f8-410b-96d1-aead52b20a43" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditAddress" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditAdress" id="102c2ea1-49f7-4547-9242-3a5f8777306e"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditAdress" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Contqct/address</con:endpoint><con:request>{
+    "Area":"Area",
+    "City":"Area",
+    "MainStreet":"Area",
+    "Street":"Area",
+    "DistrictName":"Area",
+    "NationalAddress":"Area",
+    "BuildingNumber":"Area",
+    "MediaId":12
+}
+</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="1d93325e-8112-4170-b9ef-483b80db44b8" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditEmergency" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditEmergency" id="50384858-7b19-4a74-aca7-dcbc45b29213"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditEmergency" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Contact/EditEmergency</con:endpoint><con:request>{
+    "NationalId":"1999999999",
+    "EmergencyContactName":"Area",
+    "EmergencyContactNumber":12,
+    "EmergencyRelationType":"Area",
+    "EffectiveDate":"2018-06-03T00:00:00"
+}
+</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="a634b010-d47b-4aaf-830e-e9dd98f73658" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="EditContact" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="EditContact" id="55b3f3d6-8fa3-4294-b0b8-980f3e142def"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="564ebe13-a9fc-49fd-b94f-5afaf92c632b" name="EditContact" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Contqct/editContact</con:endpoint><con:request>{
+    "EmergencyName":"Area",
+    "EmergencyContactNumber":"Area",
+    "EmergencyRelationType":"Area"
+}
+</con:request><con:assertion type="Valid HTTP Status Codes" id="36324b72-4d62-44c6-b489-f900551ed977" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="1937bf4a-f27f-4b3b-acf1-3c5c7620828a" name="Identify"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="fa55496c-9647-4655-8928-c0fad8e254c4" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetIdentity" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GetIdentity" id="5a4c91c1-9178-4db0-b74f-42ea124b06dc"><con:settings/><con:config method="GET" xsi:type="con:HttpRequest" id="6d048d16-8eba-4568-923a-88fbfdcaf4f8" name="GetIdentity" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/identity</con:endpoint><con:request/><con:assertion type="GroovyScriptAssertion" id="f2532825-998a-49c2-8229-008bef4fd01f" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'GET'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="1f4d733d-f3d4-4bb1-820e-0a59e2dfd390" name="Request Headers"><con:configuration><scriptText>def reqHeader = 'Authorization'
+def header = messageExchange.requestHeaders
+assert header !=null : 'No Request headers provided'
+assert header.containsKey(reqHeader) :                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+"Missing reauired header [$reqHeader]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="d5097f62-b4e2-4b8c-94bf-ad2524b67e53" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "identity"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><con:parameter><con:name>NationalId</con:name><con:value>1999999999</con:value><con:style>QUERY</con:style></con:parameter></con:parameters></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="40c82339-bb3f-445f-8d0e-52c92bd67462" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="ReplaceIdentity" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="ReplaceIdentity" id="e12886fd-d5ca-48f0-b358-f75bf89e3cf1"><con:settings/><con:config method="PUT" xsi:type="con:HttpRequest" id="6d048d16-8eba-4568-923a-88fbfdcaf4f8" name="ReplaceIdentity" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;entry key="Authorization" value="Bearer ${#Project#token}" xmlns="http://eviware.com/soapui/config"/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/identity</con:endpoint><con:request>{
+	 "id":1999999999,
+      "documentType": "PASSPORT",
+      "docNumber": "ZXE123456",
+      "passportType": "Ordinary",
+      "countryIssue": "riyadh",
+      "mediaId": 942679,
+      "issueDate": "2017-03-30T00:00:00",
+      "expiryDate": "2026-12-11T00:00:00",
+      "reason":"ddwd"
+   }</con:request><con:assertion type="Valid HTTP Status Codes" id="b2582cf3-9b07-4edb-89a4-cf71f82d492b" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:testSuite id="1f4b7bb9-4708-4365-beaf-a047b5c50cd2" name="Auth"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="97cc4ac1-8d63-45cf-8240-a175ed16e30d" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="UserValidation" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="UserValidation" id="b3a57f63-1422-48e6-a202-d966d7d259b4"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="fe538f6f-1f70-48e7-869f-aede319025ac" name="UserValidation" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Auth/validate-user</con:endpoint><con:request>{
+    "username":"USER1000",
+    "nationalId":"1999999999"
+}</con:request><con:assertion type="GroovyScriptAssertion" id="e035c19c-cb17-4bcc-a25e-99b52175ffcc" name="Http Mehtod"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Auth"
+assert parts[3] == "validate-user"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="b2db61a6-37c9-4ed7-affe-2014334b6664"><con:configuration/></con:assertion><con:assertion type="GroovyScriptAssertion" id="846b441b-4c29-4aba-8a0a-a0b271154911" name="Request Path"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="abd268b6-a7cc-4ad5-9c7c-3b1cb340c991"><con:configuration/></con:assertion><con:assertion type="GroovyScriptAssertion" id="f846a854-4cf0-4508-bb46-f1ac6cde0cc9" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['username','nationalId'] as Set
+assert actualKeys.size() == 2: "Expected JSON Keys: 'Username', 'nationalId'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="cac7cc2e-eb6b-4fb9-829a-5190548a2290" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GenerateOtp" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="GenerateOtp" id="6dd9b1ab-d4e7-4efc-9141-43a14b975374"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="e601efae-938f-4d7f-aff8-58956f0ede70" name="GenerateOtp" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Auth/generate-otp</con:endpoint><con:request>{
+    "username":"USER1000",
+    "nationalId":"1999999999"
+}</con:request><con:assertion type="GroovyScriptAssertion" id="c6697e6e-bd10-4c6d-b1e0-c9ff2ca8c83c" name="Http Mehtod"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="0b68e72b-7d3a-45ff-b3bd-237cd8d2f048" name="Request Body"><con:configuration><scriptText>
+import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['username','nationalId'] as Set
+assert actualKeys.size() == 2: "Expected JSON Keys: 'Username', 'Password'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6eb83e1f-9df9-4411-990f-ec1e55428ed7" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Auth"
+assert parts[3] == "generate-otp"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="edf28452-7577-43f3-a283-e5a5e7f73b66" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="VerifyOTP" searchProperties="true"><con:settings/><con:testStep type="httprequest" name="VerifyOTP" id="a6156bcd-f64a-4119-bc6a-7adb8ae5e92b"><con:settings/><con:config method="POST" xsi:type="con:HttpRequest" id="b380aafb-ff91-4657-b6ca-5bc5de9e87a8" name="VerifyOTP" postQueryString="false" mediaType="application/json" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>${#Project#${#Project#env}_baseUrl}/api/v1/Auth/generate-otp</con:endpoint><con:request>{
+    "username":"USER1000",
+    "nationalId":"1999999999",
+   "otp": 923409
+}</con:request><con:assertion type="GroovyScriptAssertion" id="f71fd087-8eab-4eec-8fdd-b4b54c87e22d" name="http Method"><con:configuration><scriptText>def expectedMethod = 'POST'
+def actualMethod = messageExchange.modelItem.method.toString()
+assert actualMethod == expectedMethod :
+"Expected HTTP method [$expectedMehtod] but got [$actualMethod]"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="6dbcb28c-fdaf-4b63-8087-233342a39a59" name="Request Path"><con:configuration><scriptText>def endpoint = messageExchange.endpoint
+def path = new URL(endpoint).path
+def parts = path.tokenize("/")
+assert parts[0] == "api"
+assert parts[1] == "v1"
+assert parts[2] == "Auth"
+assert parts[3] == "generate-otp"</scriptText></con:configuration></con:assertion><con:assertion type="GroovyScriptAssertion" id="c1d3c061-4a4f-43d4-ba8a-290951d8c1d4" name="Request Body"><con:configuration><scriptText>import groovy.json.JsonSlurper
+def stepName = messageExchange.modelItem.name
+def requestBody = messageExchange.requestContent
+/*-------Detect duplicate Keys-------*/
+def matcher = requestBody =~ /"([^"]+)"\s*:/
+def keys = matcher.collect { it[1] }
+def duplicates = keys.findAll { k -> keys.count(k) > 1}.unique()
+assert duplicates.isEmpty() : "Duplicates JSON keys found: ${duplicates}"
+/*-------Parse JSON----------------*/
+def jsonParser = new JsonSlurper()
+def requestJson = jsonParser.parseText(requestBody)
+def actualKeys= requestJson.keySet()
+def allowedKeys = ['username','nationalId','otp'] as Set
+assert actualKeys.size() == 3: "Expected JSON Keys: 'username', 'nationalId','otp'"
+def extraKeys = actualKeys - allowedKeys
+assert  extraKeys.isEmpty() : "Unexpected keys found in request : $extraKeys"</scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties><con:property><con:name>token</con:name><con:value>token</con:value></con:property><con:property><con:name>refreshToken</con:name><con:value>EWUa5SrLr+9rlJ3bIzJcBS0noaxdzWfYDc8auCCy1s3GpbhiGQK933h7wKCTf0Xbo/EB+zwJNSOgj3RWjGojog==</con:value></con:property><con:property><con:name>preprod_baseUrl</con:name><con:value>http://oracle-wrapper-preprod.apps.mymod-internal-app.mod.mil</con:value></con:property><con:property><con:name>env</con:name><con:value>preprod</con:value></con:property><con:property><con:name>login_baseUrl</con:name><con:value>http://10.9.39.97:8080</con:value></con:property></con:properties><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>
